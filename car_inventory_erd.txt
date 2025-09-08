@@ -1,0 +1,49 @@
+CAR INVENTORY SYSTEM - ENTITY RELATIONSHIP DIAGRAM
+=================================================
+
++----------------+       +----------------+       +----------------+
+|     USERS      |       |      CARS      |       |   CUSTOMERS    |
++----------------+       +----------------+       +----------------+
+| user_id (PK)   |       | car_id (PK)    |       | customer_id (PK)|
+| username (UK)  |       | make           |       | first_name     |
+| password       |       | model          |       | last_name      |
+| role           |       | year           |       | email (UK)     |
+| created_at     |       | vin (UK)       |       | phone          |
++----------------+       | color          |       | address        |
+        |                | price          |       | created_at     |
+        |                | quantity       |       +----------------+
+        |                | status         |               |
+        |                | image          |               |
+        |                | description    |               |
+        |                | added_date     |               |
+        |                +----------------+               |
+        |                        |                        |
+        |                        |                        |
+        v                        v                        v
++----------------+       +----------------+       +----------------+
+| INVENTORY_LOGS |       |     SALES      |<------+----------------+
++----------------+       +----------------+
+| log_id (PK)    |       | sale_id (PK)   |
+| car_id (FK)    |------>| car_id (FK)    |
+| user_id (FK)   |------>| customer_id (FK)|
+| action         |       | sale_price     |
+| old_status     |       | sale_date      |
+| new_status     |       | payment_method |
+| notes          |       | notes          |
+| log_date       |       +----------------+
++----------------+
+
+RELATIONSHIPS:
+-------------
+1. Users (1) ----< Inventory_Logs (many): A user can create multiple inventory logs
+2. Cars (1) ----< Inventory_Logs (many): A car can have multiple inventory logs
+3. Cars (1) ----< Sales (many): A car can be involved in multiple sales (if quantity > 1)
+4. Customers (1) ----< Sales (many): A customer can make multiple purchases
+
+TABLE DESCRIPTIONS:
+------------------
+USERS: Stores information about system users with different roles (admin, manager, user)
+CARS: Contains details about vehicles in the inventory, including make, model, year, VIN, price, and status
+CUSTOMERS: Stores information about customers who purchase vehicles
+SALES: Records transactions between customers and cars, including sale price and payment method
+INVENTORY_LOGS: Tracks changes to car inventory, including status changes and who made the changes 
